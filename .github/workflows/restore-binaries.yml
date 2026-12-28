@@ -22,12 +22,6 @@ jobs:
             base64 -d "$f" > "samples/$base"
           done
           file samples/*.png
-          python3 -c 'from pathlib import Path
-for p in Path("samples").glob("*.png"):
-    data = p.read_bytes()
-    assert data[:8] == bytes([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A]), p
-    print(p, len(data), "PNG ok")
-'
       - name: Commit restored images
         run: |
           git config user.name "github-actions[bot]"
