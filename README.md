@@ -2,7 +2,9 @@
 
 Label Check helps a neighborhood pharmacist or family caregiver in Accra check a medicine box or prescription label before handing it out or taking a dose. It photographs the label, reads it with **QVAC VisionPsy2 running entirely on the device**, and puts each extracted field next to the exact crop it came from so a person can confirm or correct it. When the expiry date is too blurred to read, Label Check refuses to guess and asks for a retake.
 
-Built for the **VisionPsy Hackathon: Build Agents That See** (QVAC / Tether), Everyday Apps track.
+Built for the **VisionPsy Hackathon: Build Agents That See** (QVAC / Tether), Everyday Apps track.  
+**Demo Video:** _[YouTube link — to be added before DoraHacks submission]_  
+**Reproduce tests:** `pytest -m "not model"` (11 fast unit/API tests) or `pytest` (all 13 tests including live CPU VisionPsy2-490M inference).
 
 > Prototype only. All labels in this repo are fictional samples with no personal data. Not for clinical use.
 
