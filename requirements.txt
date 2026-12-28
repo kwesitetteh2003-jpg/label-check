@@ -1,0 +1,12 @@
+torch>=2.4
+torchvision
+transformers>=5.9
+accelerate
+pillow
+opencv-python-headless
+numpy
+fastapi
+uvicorn[standard]
+python-multipart
+pytest
+httpx

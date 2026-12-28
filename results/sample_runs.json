@@ -1,0 +1,281 @@
+{
+  "model_id": "qvac/VisionPsy2-490M",
+  "device": "CPU",
+  "cpu": "x86_64",
+  "torch": "2.16.0+cpu",
+  "transformers": "5.27.1",
+  "prompt": "Transcribe every line of text printed on this medicine label, one line per line, exactly as printed. If any text is too blurred to read, write [unreadable] in its place.",
+  "decoding": "greedy (do_sample=False), bfloat16, enable_thinking=False",
+  "runs": [
+    {
+      "image": "samples/sample_amoxicillin_clear.png",
+      "raw_model_answer": "Amoxil-Sample  \nAmoxicillin 500 mg Capsules  \nSAMPLE PRODUCT · FICTIONAL LABEL  \n20 Capsules  \nDosage: 1 capsule every 8 hours  \nOral use only. Keep out of reach of children.  \nEXP 08/2028  \nBATCH AMX-204B  \nLabel Check demo sample · not a real medicine",
+      "model_latency_s": 5.73,
+      "total_s": 6.65,
+      "batch": "AMX-204B",
+      "quality": {
+        "sharpness_label": "Sharp",
+        "sharpness_score": 88.0,
+        "glare_label": "No significant glare",
+        "brightness_label": "Well lit"
+      },
+      "fields": [
+        {
+          "key": "drug_name",
+          "model_value": "Amoxil-Sample (Amoxicillin)",
+          "value": "Amoxil-Sample (Amoxicillin)",
+          "status": "needs_check",
+          "reason": "Read by VisionPsy2. Confirm it against the crop.",
+          "crop_quality": {
+            "laplacian": 2152.8,
+            "edge_p95": 647.2,
+            "contrast": 187.0,
+            "glare_fraction": 0.4051
+          }
+        },
+        {
+          "key": "strength",
+          "model_value": "500 mg",
+          "value": "500 mg",
+          "status": "needs_check",
+          "reason": "Read by VisionPsy2. Confirm it against the crop.",
+          "crop_quality": {
+            "laplacian": 2282.9,
+            "edge_p95": 735.6,
+            "contrast": 214.0,
+            "glare_fraction": 0.4833
+          }
+        },
+        {
+          "key": "expiry",
+          "model_value": "08/2028",
+          "value": "08/2028",
+          "status": "needs_check",
+          "reason": "Read by VisionPsy2. Confirm it against the crop.",
+          "crop_quality": {
+            "laplacian": 4116.9,
+            "edge_p95": 873.6,
+            "contrast": 236.0,
+            "glare_fraction": 0.7727
+          }
+        },
+        {
+          "key": "dosage",
+          "model_value": "1 capsule every 8 hours",
+          "value": "1 capsule every 8 hours",
+          "status": "needs_check",
+          "reason": "Read by VisionPsy2. Confirm it against the crop.",
+          "crop_quality": {
+            "laplacian": 3561.2,
+            "edge_p95": 847.8,
+            "contrast": 213.0,
+            "glare_fraction": 0.6715
+          }
+        }
+      ],
+      "review_after_confirming_readable_fields": {
+        "drug_name": {
+          "value": "Amoxil-Sample (Amoxicillin)",
+          "status": "verified",
+          "human": "confirmed"
+        },
+        "strength": {
+          "value": "500 mg",
+          "status": "verified",
+          "human": "confirmed"
+        },
+        "expiry": {
+          "value": "08/2028",
+          "status": "verified",
+          "human": "confirmed"
+        },
+        "dosage": {
+          "value": "1 capsule every 8 hours",
+          "status": "verified",
+          "human": "confirmed"
+        }
+      },
+      "can_sign_off": true
+    },
+    {
+      "image": "samples/sample_metformin_clear.png",
+      "raw_model_answer": "Metformin HCl 850 mg Tablets  \nRx only · 60 tablets  \nDirections: 1 tablet twice daily with meals  \nExpiry: 11/2027  \nBatch: MTF-881K  \nFICTIONAL SAMPLE · no patient data  \nStore below 30°C.  \nKeep out of reach of children.  \n0 00000 88103 7",
+      "model_latency_s": 7.3,
+      "total_s": 8.05,
+      "batch": "MTF-881K",
+      "quality": {
+        "sharpness_label": "Sharp",
+        "sharpness_score": 84.4,
+        "glare_label": "No significant glare",
+        "brightness_label": "Well lit"
+      },
+      "fields": [
+        {
+          "key": "drug_name",
+          "model_value": "Metformin HCl",
+          "value": "Metformin HCl",
+          "status": "needs_check",
+          "reason": "Read by VisionPsy2. Confirm it against the crop.",
+          "crop_quality": {
+            "laplacian": 2315.1,
+            "edge_p95": 759.9,
+            "contrast": 235.0,
+            "glare_fraction": 0.3574
+          }
+        },
+        {
+          "key": "strength",
+          "model_value": "850 mg",
+          "value": "850 mg",
+          "status": "needs_check",
+          "reason": "Read by VisionPsy2. Confirm it against the crop.",
+          "crop_quality": {
+            "laplacian": 2315.1,
+            "edge_p95": 759.9,
+            "contrast": 235.0,
+            "glare_fraction": 0.3574
+          }
+        },
+        {
+          "key": "expiry",
+          "model_value": "11/2027",
+          "value": "11/2027",
+          "status": "needs_check",
+          "reason": "Read by VisionPsy2. Confirm it against the crop.",
+          "crop_quality": {
+            "laplacian": 2463.3,
+            "edge_p95": 757.1,
+            "contrast": 236.0,
+            "glare_fraction": 0.4373
+          }
+        },
+        {
+          "key": "dosage",
+          "model_value": "1 tablet twice daily with meals",
+          "value": "1 tablet twice daily with meals",
+          "status": "needs_check",
+          "reason": "Read by VisionPsy2. Confirm it against the crop.",
+          "crop_quality": {
+            "laplacian": 3021.5,
+            "edge_p95": 830.2,
+            "contrast": 234.0,
+            "glare_fraction": 0.4871
+          }
+        }
+      ],
+      "review_after_confirming_readable_fields": {
+        "drug_name": {
+          "value": "Metformin HCl",
+          "status": "verified",
+          "human": "confirmed"
+        },
+        "strength": {
+          "value": "850 mg",
+          "status": "verified",
+          "human": "confirmed"
+        },
+        "expiry": {
+          "value": "11/2027",
+          "status": "verified",
+          "human": "confirmed"
+        },
+        "dosage": {
+          "value": "1 tablet twice daily with meals",
+          "status": "verified",
+          "human": "confirmed"
+        }
+      },
+      "can_sign_off": true
+    },
+    {
+      "image": "samples/sample_tricky_blurry.png",
+      "raw_model_answer": "Artemether-Lumefantrine  \n20/120 mg Tablets  \nAntimalarial · 24 tablets  \nSAMPLE PRODUCT · FICTIONAL LABEL  \nDosage: 4 tablets twice daily for 3 days  \nEXP blurred  \nBATCH AL-317Q",
+      "model_latency_s": 5.18,
+      "total_s": 5.88,
+      "batch": "AL-317Q",
+      "quality": {
+        "sharpness_label": "Soft / low light",
+        "sharpness_score": 33.9,
+        "glare_label": "Glare streak detected",
+        "brightness_label": "Low light"
+      },
+      "fields": [
+        {
+          "key": "drug_name",
+          "model_value": "Artemether-Lumefantrine",
+          "value": "Artemether-Lumefantrine",
+          "status": "needs_check",
+          "reason": "Read by VisionPsy2. Confirm it against the crop.",
+          "crop_quality": {
+            "laplacian": 258.3,
+            "edge_p95": 258.5,
+            "contrast": 140.0,
+            "glare_fraction": 0.0
+          }
+        },
+        {
+          "key": "strength",
+          "model_value": "20/120 mg",
+          "value": "20/120 mg",
+          "status": "needs_check",
+          "reason": "Read by VisionPsy2. Confirm it against the crop.",
+          "crop_quality": {
+            "laplacian": 462.6,
+            "edge_p95": 351.1,
+            "contrast": 111.0,
+            "glare_fraction": 0.0
+          }
+        },
+        {
+          "key": "expiry",
+          "model_value": null,
+          "value": null,
+          "status": "unreadable",
+          "reason": "VisionPsy2 reported this text as unreadable.",
+          "crop_quality": {
+            "laplacian": 972.2,
+            "edge_p95": 238.2,
+            "contrast": 71.0,
+            "glare_fraction": 0.0
+          }
+        },
+        {
+          "key": "dosage",
+          "model_value": "4 tablets twice daily for 3 days",
+          "value": "4 tablets twice daily for 3 days",
+          "status": "needs_check",
+          "reason": "Read by VisionPsy2. Confirm it against the crop.",
+          "crop_quality": {
+            "laplacian": 950.9,
+            "edge_p95": 386.4,
+            "contrast": 77.0,
+            "glare_fraction": 0.0
+          }
+        }
+      ],
+      "review_after_confirming_readable_fields": {
+        "drug_name": {
+          "value": "Artemether-Lumefantrine",
+          "status": "verified",
+          "human": "confirmed"
+        },
+        "strength": {
+          "value": "20/120 mg",
+          "status": "verified",
+          "human": "confirmed"
+        },
+        "expiry": {
+          "value": null,
+          "status": "unreadable",
+          "human": null
+        },
+        "dosage": {
+          "value": "4 tablets twice daily for 3 days",
+          "status": "verified",
+          "human": "confirmed"
+        }
+      },
+      "can_sign_off": false
+    }
+  ]
+}

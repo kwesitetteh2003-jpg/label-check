@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Label Check · On-device medicine label check</title>
+<link rel="stylesheet" href="/static/styles.css" />
+<link rel="icon" href="data:," />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="30" height="30"><rect x="3" y="6" width="26" height="20" rx="4" fill="#0F4C5C"/><path d="M8 12h10M8 16h14M8 20h8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="23" cy="20" r="3.2" fill="#3DBE8B"/></svg>
+    </div>
+    <div>
+      <div class="brand-name">Label Check</div>
+      <div class="brand-sub">Medicine label check for pharmacists &amp; caregivers</div>
+    </div>
+  </div>
+  <div class="top-right">
+    <span class="privacy-chip"><span class="dot"></span>100% on-device · zero cloud upload</span>
+    <span class="model-chip" id="modelChip">QVAC VisionPsy2-490M</span>
+  </div>
+</header>
+
+<main class="layout">
+  <!-- LEFT -->
+  <section class="left">
+    <div class="card source-card">
+      <div class="card-head">
+        <h2>1 · Choose a label photo</h2>
+        <label class="upload-btn">
+          <input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp" hidden />
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 16V4m0 0l-4 4m4-4l4 4M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Upload photo
+        </label>
+      </div>
+      <div class="samples" id="samples"></div>
+    </div>
+
+    <div class="card photo-card">
+      <div class="card-head">
+        <h2>2 · Photo &amp; detected regions</h2>
+        <div class="legend">
+          <span><i class="sw sw-ok"></i>Readable</span>
+          <span><i class="sw sw-bad"></i>Unreadable</span>
+        </div>
+      </div>
+      <div class="photo-wrap" id="photoWrap">
+        <div class="empty" id="photoEmpty">
+          <div class="empty-icon">📷</div>
+          <p>Pick a sample label or upload a photo of a medicine box or prescription label.</p>
+        </div>
+        <div class="stage" id="stage" hidden>
+          <img id="photo" alt="Label photo" />
+          <div id="boxes"></div>
+        </div>
+        <div class="scanning" id="scanning" hidden>
+          <div class="scanline"></div>
+          <div class="scan-label"><span class="spinner"></span>VisionPsy2 is reading the label on this device…</div>
+        </div>
+      </div>
+
+      <div class="meters" id="meters" hidden>
+        <div class="meter">
+          <div class="meter-top"><span>Sharpness</span><b id="sharpLabel">–</b></div>
+          <div class="bar"><div class="bar-fill" id="sharpBar"></div></div>
+        </div>
+        <div class="meter">
+          <div class="meter-top"><span>Glare</span><b id="glareLabel">–</b></div>
+          <div class="bar"><div class="bar-fill" id="glareBar"></div></div>
+        </div>
+        <div class="meter">
+          <div class="meter-top"><span>Lighting</span><b id="lightLabel">–</b></div>
+          <div class="bar"><div class="bar-fill" id="lightBar"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RIGHT -->
+  <section class="right">
+    <div class="card verify-card">
+      <div class="card-head">
+        <h2>3 · Human verification</h2>
+        <span class="muted" id="verifyHint">Compare each crop with what VisionPsy2 read</span>
+      </div>
+
+      <div class="banner" id="banner" hidden></div>
+
+      <div class="fields" id="fields">
+        <div class="empty small"><p>The extracted fields will appear here, each next to the exact crop it was read from.</p></div>
+      </div>
+
+      <div class="signoff" id="signoff" hidden>
+        <div class="signoff-text" id="signoffText"></div>
+        <button class="btn primary" id="signoffBtn">Sign off label check</button>
+      </div>
+    </div>
+
+    <details class="card inspector" id="inspector">
+      <summary>
+        <span class="chev">▸</span>
+        <span>Model &amp; Privacy Inspector</span>
+        <span class="summary-right" id="inspectorSummary">Runs locally</span>
+      </summary>
+      <div class="inspector-body" id="inspectorBody">
+        <p class="muted">Analyze a label to see the model details and raw response.</p>
+      </div>
+    </details>
+  </section>
+</main>
+
+<footer class="foot">Prototype for the VisionPsy Hackathon · Everyday Apps · All labels are fictional samples with no personal data · Not for clinical use</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>
