@@ -82,6 +82,10 @@ tests/                   pytest suite
 - `POST /api/analyze` with form field `sample` (`amoxicillin`, `metformin`, `tricky`) or an uploaded `file`
 - `POST /api/review/confirm`, `POST /api/review/correct`, `POST /api/review/signoff`
 
+## Created by
+
+**Rufus Worlanyo Gagakuma** — web developer and IT student at Ghana Communication Technology University (GCTU) in Accra, Ghana, and founder of [Trade Jotter](https://tradejotter.app), a trading journal for MetaTrader 5. Rufus designed and built Label Check as a solo entrant, focusing on practical tools for real people in Ghana and beyond.
+
 ## License
 
 MIT. VisionPsy2 weights are Apache 2.0 and are downloaded separately, not bundled.
